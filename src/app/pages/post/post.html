@@ -1,0 +1,134 @@
+@if (post(); as post) {
+  <article class="panel">
+    <header>
+      <div class="photo">
+        <img [src]="post.image.src" [alt]="post.image.alt" [width]="post.image.width" [height]="post.image.height" />
+        <svg class="wave" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+          <path opacity="0.35" d="M0 20C250 10 450 130 700 130S900 60 1000 30V160H0Z" />
+          <path opacity="0.5" d="M0 90C200 20 350 40 550 100S850 120 1000 60V160H0Z" />
+          <path d="M0 110C150 60 320 50 500 100S820 150 1000 110V161H0Z" />
+        </svg>
+      </div>
+      <h1>{{ post.title }}</h1>
+      <p class="meta">
+        <time [attr.datetime]="post.date">{{ formatDate(post.date) }}</time>
+        @for (category of categories(); track category.slug) {
+          <a [routerLink]="category.slug === 'articles' ? '/articles' : '/recettes/categorie/' + category.slug">{{
+            category.name
+          }}</a>
+        }
+      </p>
+      @if (post.recipe) {
+        <button class="button jump" type="button" (click)="recipeCard.scrollIntoView()">Aller à la recette</button>
+      }
+    </header>
+
+    <div class="prose text" [innerHTML]="post.html" (click)="openInternalLink($event)"></div>
+
+    <section #recipeCard class="recipe" [hidden]="!post.recipe" aria-labelledby="recipe-title">
+      @if (post.recipe; as recipe) {
+        <div class="recipe-header">
+          <h2 id="recipe-title">{{ post.title }}</h2>
+          <button class="button button-light print" type="button" (click)="print()">Imprimer la recette</button>
+        </div>
+        @if (recipe.summary) {
+          <p>{{ recipe.summary }}</p>
+        }
+
+        <dl>
+          @if (recipe.prepMinutes) {
+            <div>
+              <dt>Préparation</dt>
+              <dd>{{ formatTime(recipe.prepMinutes) }}</dd>
+            </div>
+          }
+          @if (recipe.cookMinutes) {
+            <div>
+              <dt>Cuisson</dt>
+              <dd>{{ formatTime(recipe.cookMinutes) }}</dd>
+            </div>
+          }
+          @if (recipe.otherTime; as other) {
+            <div>
+              <dt>{{ other.label }}</dt>
+              <dd>{{ formatTime(other.minutes) }}</dd>
+            </div>
+          }
+          @if (recipe.servings) {
+            <div>
+              <dt>Portions</dt>
+              <dd>{{ recipe.servings }}</dd>
+            </div>
+          }
+          @if (recipe.courses.length) {
+            <div>
+              <dt>Type de plat</dt>
+              <dd>{{ recipe.courses.join(', ') }}</dd>
+            </div>
+          }
+        </dl>
+
+        <div class="steps">
+          <section>
+            <h3>Ingrédients</h3>
+            @for (group of recipe.ingredients; track group) {
+              @if (group.name) {
+                <h4>{{ group.name }}</h4>
+              }
+              <ul>
+                @for (item of group.items; track $index) {
+                  <li>
+                    <label><input type="checkbox" /><span>{{ item }}</span></label>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+
+          <section>
+            <h3>Instructions</h3>
+            @for (group of recipe.steps; track group) {
+              @if (group.name) {
+                <h4>{{ group.name }}</h4>
+              }
+              <ol>
+                @for (item of group.items; track $index) {
+                  <li>
+                    <label>
+                      <input type="checkbox" />
+                      <span class="prose" [innerHTML]="item" (click)="openInternalLink($event)"></span>
+                    </label>
+                  </li>
+                }
+              </ol>
+            }
+          </section>
+        </div>
+
+        @if (recipe.notes) {
+          <section>
+            <h3>Notes</h3>
+            <div class="prose" [innerHTML]="recipe.notes" (click)="openInternalLink($event)"></div>
+          </section>
+        }
+      }
+    </section>
+
+    <footer>
+      @if (previous(); as previous) {
+        <a class="previous" [routerLink]="postLink(previous)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+          <span>{{ post.recipe ? 'Recette précédente' : 'Article précédent' }}<strong>{{ previous.title }}</strong></span>
+        </a>
+      }
+      <h2>À découvrir aussi</h2>
+      <div class="suggestions">
+        @for (suggestion of suggestions(); track suggestion.slug) {
+          <app-post-card [post]="suggestion" />
+        }
+      </div>
+    </footer>
+  </article>
+} @else {
+  <app-not-found />
+}

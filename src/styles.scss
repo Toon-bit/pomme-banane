@@ -1,0 +1,204 @@
+:root {
+  --blue: #36beec;
+  --pink: #eb587c;
+  --pink-light: #ffd1dc;
+  --raspberry: #e72f63; // Grands titres sur blanc et boutons principaux uniquement.
+  --yellow: #fdd900;
+  --cream: #fdf9e2;
+  --ink: #1d1d1b;
+
+  --title: 'Fredoka', 'Trebuchet MS', sans-serif;
+  --text: 'Carlito', 'Calibri', sans-serif;
+  --outline: 1px solid var(--ink);
+  --radius: 1.5rem;
+  --shadow: 0 6px 18px rgb(29 29 27 / 14%);
+  --shadow-strong: 0 12px 32px rgb(29 29 27 / 40%);
+  --header-height: 5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  accent-color: var(--raspberry);
+}
+
+body {
+  margin: 0;
+  background: var(--blue);
+  color: var(--ink);
+  caret-color: var(--raspberry);
+  font: 1.1875rem/1.55 var(--text);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--title);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+select,
+[type='checkbox'],
+label:has([type='checkbox']) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.container {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--raspberry);
+  border-radius: 99px;
+  background: var(--raspberry);
+  color: #fff;
+  font: 700 1.25rem/1.3 var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    border-color: var(--raspberry);
+    background: #f5f3f4;
+    box-shadow: var(--shadow);
+    color: var(--raspberry);
+  }
+}
+
+.button-light {
+  border: var(--outline);
+  background: #fff;
+  color: var(--ink);
+}
+
+.panel {
+  width: min(100% - 1.25rem, 54rem);
+  margin: 0.5rem auto 0;
+  padding: 1rem;
+  border-radius: 2rem;
+  background: #fff;
+
+  h1 {
+    color: var(--raspberry);
+    font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    padding: 2rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Textes issus de content.json : leur HTML n'a pas les attributs d'Angular.
+.prose {
+  overflow-wrap: break-word;
+
+  h2 {
+    margin: 2.2rem 0 0.8rem;
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    margin: 1.6rem 0 0.5rem;
+    font-size: 1.35rem;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1em;
+    padding-left: 1.4em;
+  }
+
+  li::marker {
+    color: var(--raspberry);
+  }
+
+  figure {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ink);
+    text-align: left;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 12pt;
+  }
+}

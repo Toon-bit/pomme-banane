@@ -1,0 +1,77 @@
+// La pomme du logo dépasse au-dessus du pied de page.
+.apple {
+  width: 18.75rem;
+  height: 10.25rem;
+  margin: 3rem auto 0;
+  background: url('../../brand/apple-shape.svg') top / 100% auto no-repeat;
+}
+
+footer {
+  padding-bottom: 1.5rem;
+  background: var(--pink);
+}
+
+.apples {
+  height: 7rem;
+  background: url('../../brand/apples.svg') center top / 3.5rem;
+}
+
+.content {
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+  padding-block: 2.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  img {
+    width: auto;
+    height: 6rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.name {
+  font: 500 2rem/1.1 var(--title);
+}
+
+nav {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.25rem 2.5rem;
+
+  a {
+    padding-block: 0.35rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.copyright {
+  margin: 0;
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .content {
+    grid-template-columns: auto auto;
+    justify-content: space-evenly;
+  }
+}
+
+@media print {
+  :host {
+    display: none;
+  }
+}

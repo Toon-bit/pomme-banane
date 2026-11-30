@@ -1,0 +1,64 @@
+<article class="panel">
+  <h1>À propos</h1>
+  <div class="prose">
+    <p>Bienvenue sur le site de <strong>Pomme-Banane</strong>&nbsp;!</p>
+    <p>
+      Moi c’est Antoine, et depuis aussi loin que je me souvienne, la cuisine a toujours été une de mes
+      grandes passions. Cela fait maintenant plus de 7 ans que je me consacre à la cuisine végétalienne, un
+      choix qui a transformé mon rapport aux aliments et à la manière de cuisiner.
+    </p>
+    <p>
+      Comme tout passionné, mon parcours a été jalonné de découvertes, d’essais – et de nombreux
+      échecs&nbsp;! Au fil du temps, j’ai affiné mes recettes pour proposer des plats à la fois savoureux et
+      équilibrés.
+    </p>
+
+    <h2>Un blog à mon image</h2>
+    <p>
+      Parce que la cuisine végétale ne rime pas forcément avec austérité&nbsp;! Mon blog est un
+      <strong>reflet de ma personnalité</strong>&nbsp;: pétillant, énergique et délibérément joyeux. Ces
+      couleurs vives et acidulées qui habillent mon site sont comme mes assiettes&nbsp;: pleines de vie, de
+      caractère et de créativité. Exit les codes traditionnels des blogs culinaires fades et lisses, j’ai
+      choisi de faire exploser les codes avec des teintes qui me représentent. Ma cuisine est
+      <strong>naturelle et équilibrée</strong>, mais elle est aussi un acte de célébration – de la nature,
+      des légumes, de la vie&nbsp;! Alors pourquoi se cantonner à des nuances neutres et éteintes&nbsp;?
+      Ces couleurs sont mon empreinte, ma signature visuelle, qui proclame haut et fort que manger végétal
+      peut être un moment de pure jubilation, de couleurs et de légèreté. Ici, on ne se prend pas la tête,
+      <strong>on se régale</strong>&nbsp;!
+    </p>
+
+    <h2>Pourquoi ce blog&nbsp;?</h2>
+    <p>
+      Je veux partager avec vous le meilleur de mes découvertes culinaires et vous faire gagner du temps en
+      vous évitant les erreurs que j’ai pu faire. Vous trouverez ici des recettes végétaliennes simples et
+      accessibles, pensées pour être réalisables par tous, sans besoin de compétences techniques avancées.
+      Mon but est de prouver que la cuisine vegan peut être gourmande, facile et créative.
+    </p>
+    <p>
+      Désireux d’explorer de <strong>nouvelles techniques et saveurs</strong>, j’ai eu l’opportunité de me
+      former auprès de Marie de <a href="https://seiva-healthy.fr/marie/">Seïva</a>. Forte de son
+      expérience en tant que fondatrice de Seïva et formatrice en cuisine 100% végétale et créative, Marie
+      m’a transmis son savoir-faire unique et sa vision d’une alimentation saine, gourmande et respectueuse
+      de l’environnement. Cette formation a été une source d’inspiration et a renforcé mon engagement à
+      <strong>partager des recettes végétales savoureuses et accessibles à tous</strong>.
+    </p>
+    <p>
+      Pomme-Banane, c’est <strong>mon cahier de recettes</strong>, toujours à portée de main – et
+      maintenant, à votre portée aussi&nbsp;! Chaque semaine, je m’inspire de ces recettes pour mes propres
+      repas, en recherchant toujours plus de plaisir et de variété dans l’assiette.
+    </p>
+    <p>
+      Alors que vous soyez novice ou déjà adepte de la cuisine végétale, j’espère que ce blog vous
+      inspirera à explorer de nouvelles saveurs sans galérer.
+    </p>
+    <p>Suivez-moi pour des astuces, conseils et recettes inratables&nbsp;!</p>
+    <p>— Antoine</p>
+  </div>
+
+  <h2 class="favorites">Mes recettes préférées</h2>
+  <div class="posts">
+    @for (post of favorites(); track post.slug) {
+      <app-post-card [post]="post" />
+    }
+  </div>
+</article>

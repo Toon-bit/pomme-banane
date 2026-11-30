@@ -1,0 +1,52 @@
+@if (slug() && !current()) {
+  <app-not-found />
+} @else {
+  <section class="panel">
+    <h1>{{ title() }}</h1>
+    @if (current()?.description; as description) {
+      <p class="description">{{ description }}</p>
+    }
+
+    @if (type() === 'recipe') {
+      <div class="filters" role="group" aria-label="Filtrer les recettes">
+        @if (choices().length) {
+          <label>
+            Catégorie
+            <select #categorySelect (change)="category.set(categorySelect.value)">
+              <option value="" [selected]="!category()">Toutes</option>
+              @for (choice of choices(); track choice.slug) {
+                <option [value]="choice.slug" [selected]="category() === choice.slug">{{ choice.name }}</option>
+              }
+            </select>
+          </label>
+        }
+        <label>
+          Préparation + cuisson
+          <select #timeSelect (change)="maxMinutes.set(+timeSelect.value)">
+            <option value="0" [selected]="!maxMinutes()">Peu importe</option>
+            @for (time of times; track time) {
+              <option [value]="time" [selected]="maxMinutes() === time">{{ time }} min maximum</option>
+            }
+          </select>
+        </label>
+        @if (slug() !== 'sans-gluten') {
+          <label class="checkbox">
+            <input #gluten type="checkbox" [checked]="glutenFree()" (change)="glutenFree.set(gluten.checked)" />
+            Sans gluten
+          </label>
+        }
+      </div>
+    }
+
+    <h2 role="status">{{ count() }}</h2>
+    <div class="posts">
+      @for (post of posts(); track post.slug) {
+        <app-post-card [post]="post" [eager]="$index < 3" />
+      }
+    </div>
+    @if (!posts().length) {
+      <p>Aucune recette ne correspond à ces filtres.</p>
+      <button class="button" type="button" (click)="reset()">Effacer les filtres</button>
+    }
+  </section>
+}

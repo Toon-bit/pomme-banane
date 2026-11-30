@@ -1,0 +1,213 @@
+.intro {
+  display: grid;
+  gap: 2rem;
+  padding-block: 1.5rem 4rem;
+}
+
+.emblem {
+  display: none;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+}
+
+.latest {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.big-title {
+  margin-bottom: 2.5rem;
+  font-size: clamp(3rem, 1rem + 8.5vw, 6rem);
+  line-height: 1;
+  text-transform: uppercase;
+
+  span {
+    display: block;
+    font-size: 0.5em;
+  }
+}
+
+.about {
+  overflow: hidden;
+  background: var(--pink-light);
+}
+
+.about-content {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: 3rem;
+}
+
+.about-text {
+  margin-bottom: 2rem;
+  font-size: 1.3125rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  a {
+    border-radius: var(--radius);
+  }
+
+  // Les deux colonnes sont décalées, comme sur le site d'origine.
+  a:nth-child(even) {
+    transform: translateY(-1.5rem);
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+}
+
+.categories {
+  position: relative;
+  padding-block: 4rem;
+  background: var(--cream);
+  text-align: center;
+
+  .container {
+    position: relative;
+  }
+}
+
+.category-list {
+  display: grid;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+
+  > :nth-child(2) {
+    --category-color: var(--pink);
+    --category-text: #fff;
+  }
+
+  > :nth-child(3) {
+    --category-color: var(--blue);
+  }
+
+  h3 a {
+    display: inline-block;
+    min-width: 12rem;
+    padding: 0.5rem 1.5rem;
+    border: var(--outline);
+    border-radius: 99px;
+    background: var(--category-color, var(--yellow));
+    color: var(--category-text, var(--ink));
+    font-size: 1.75rem;
+    text-decoration: none;
+
+    &:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+  }
+
+  ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: inline-block;
+    padding: 0.35rem 0.5rem;
+    font-size: 1.25rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.nutrition {
+  padding-block: 4rem 1rem;
+  text-align: center;
+}
+
+.articles {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+@media (min-width: 40rem) {
+  .latest {
+    grid-template-columns: 1fr 1fr;
+
+    > app-post-card:first-of-type {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .category-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .articles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .intro {
+    grid-template-columns: 5fr 7fr;
+    gap: 4.5rem;
+    align-items: center;
+    padding-block: 2.5rem 5rem;
+  }
+
+  .emblem {
+    display: block;
+    width: 9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    padding-block: 0;
+  }
+
+  // Les photos touchent les bords de la section.
+  .gallery {
+    margin-block: -2rem;
+
+    a:nth-child(even) {
+      transform: translateY(-4rem);
+    }
+  }
+}
+
+@media (min-width: 80rem) {
+  // Les bananes s'effacent vers le centre.
+  .categories::before,
+  .categories::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 17.5rem;
+    background: url('../../../brand/bananas.svg') left top / 3.5rem;
+    mask-image: linear-gradient(to right, #000 20%, transparent);
+  }
+
+  .categories::after {
+    inset: 0 0 0 auto;
+    transform: scaleX(-1);
+  }
+
+  .category-list {
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+}

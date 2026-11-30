@@ -1,0 +1,211 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: block;
+  background: var(--blue);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--header-height);
+}
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-name {
+  display: none;
+}
+
+.logo-emblem {
+  width: auto;
+  height: 3.5rem;
+}
+
+svg {
+  display: block;
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+nav {
+  position: absolute;
+  inset: var(--header-height) 0 auto;
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem 1.5rem;
+  background: var(--blue);
+  box-shadow: var(--shadow);
+
+  &.open {
+    display: flex;
+  }
+
+  a {
+    padding: 0.6rem 1rem;
+    border-radius: 99px;
+    background: #fff;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+
+    &:hover,
+    &.active {
+      background: var(--raspberry);
+      color: #fff;
+    }
+  }
+}
+
+form {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 99px 0 0 99px;
+  background: #fff;
+
+  &::placeholder {
+    color: var(--ink);
+    opacity: 1;
+  }
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+form button,
+.menu-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+}
+
+form button {
+  width: 3.25rem;
+  border-radius: 0 99px 99px 0;
+  background: var(--pink);
+  color: #fff;
+
+  &:hover {
+    background: var(--raspberry);
+  }
+}
+
+.menu-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+
+  svg {
+    width: 2rem;
+  }
+}
+
+.results {
+  position: absolute;
+  inset: var(--header-height) 1rem auto;
+  max-height: calc(100dvh - var(--header-height) - 1rem);
+  padding: 0.5rem;
+  overflow-y: auto;
+  border: var(--outline);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-strong);
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem;
+    border-radius: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--pink-light);
+      outline-offset: -3px;
+    }
+  }
+
+  img {
+    width: 4rem;
+    height: 3rem;
+    border-radius: 0.6rem;
+    object-fit: cover;
+  }
+}
+
+.empty {
+  margin: 0;
+  padding: 0.75rem;
+}
+
+@media (min-width: 68rem) {
+  .bar {
+    justify-content: space-between;
+  }
+
+  .logo-name {
+    display: block;
+    width: clamp(12rem, 18vw, 16rem);
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    box-shadow: none;
+
+    a {
+      padding: 0.3rem 0.8rem;
+      white-space: nowrap;
+    }
+  }
+
+  form {
+    position: relative;
+    flex: 0 1 15rem;
+  }
+
+  .results {
+    inset: calc(100% + 0.5rem) 0 auto auto;
+    width: 22rem;
+  }
+}
+
+@media print {
+  :host {
+    display: none;
+  }
+}

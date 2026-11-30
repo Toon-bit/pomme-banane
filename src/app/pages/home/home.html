@@ -1,0 +1,86 @@
+<section class="container intro">
+  <div class="welcome">
+    <img class="emblem" src="brand/emblem.svg" alt="" width="800" height="930" />
+    <h1>La gourmandise au végétal&nbsp;!</h1>
+    <p>
+      Bienvenue sur le blog de <strong>cuisine végétale Pomme–Banane</strong> dédié à tous.tes les
+      gourmand.es.
+    </p>
+    <p>
+      Vous y trouverez des recettes <strong>faciles</strong>, <strong>rapides</strong>, et adaptées à
+      chaque <strong>saison</strong>.
+    </p>
+    <p>
+      Que vous soyez curieux.ses, novices en cuisine ou passionné.es de plats végétaliens, je vous
+      propose une multitude d’idées végétales pour préparer des repas délicieux.
+    </p>
+  </div>
+
+  <div class="latest">
+    <h2 class="visually-hidden">Dernières publications</h2>
+    @for (post of latest(); track post.slug) {
+      <app-post-card [post]="post" [eager]="true" />
+    }
+  </div>
+</section>
+
+<section class="about">
+  <div class="container about-content">
+    <div class="gallery">
+      @for (post of gallery(); track post.slug) {
+        <a [routerLink]="postLink(post)">
+          <img
+            [src]="post.image.src"
+            [alt]="post.title"
+            [width]="post.image.width"
+            [height]="post.image.height"
+            loading="lazy"
+          />
+        </a>
+      }
+    </div>
+    <div>
+      <p class="about-text">
+        <strong>Pomme-Banane</strong> est un espace dédié aux <strong>recettes végétales</strong> qui
+        allient créativité, <strong>simplicité</strong> et <strong>gourmandise</strong>. Ici, vous
+        découvrirez des plats savoureux et nutritifs, conçus à partir d’ingrédients naturels et de
+        saison. Chaque recette est pensée pour <strong>régaler vos papilles</strong> tout en
+        favorisant un mode de vie éthique et durable.
+      </p>
+      <a class="button" routerLink="/a-propos">En savoir plus</a>
+    </div>
+  </div>
+</section>
+
+<section class="categories">
+  <div class="container">
+    <h2 class="big-title">Catégories</h2>
+    <div class="category-list">
+      @for (category of categories(); track category.slug) {
+        <div>
+          <h3>
+            <a [routerLink]="['/recettes/categorie', category.slug]">{{ category.name }}</a>
+          </h3>
+          <ul>
+            @for (child of category.children; track child.slug) {
+              <li>
+                <a [routerLink]="['/recettes/categorie', child.slug]">{{ child.name }}</a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+    <a class="button" routerLink="/recettes/categorie/sans-gluten">Voir les recettes sans gluten</a>
+  </div>
+</section>
+
+<section class="container nutrition">
+  <h2 class="big-title"><span>Cuisine et</span> nutrition</h2>
+  <div class="articles">
+    @for (post of articles(); track post.slug) {
+      <app-post-card [post]="post" />
+    }
+  </div>
+  <a class="button" routerLink="/articles">Voir tous les articles</a>
+</section>

@@ -1,0 +1,59 @@
+<header (keydown.escape)="close()">
+  <div class="container bar">
+    <a class="logo" routerLink="/" aria-label="Pomme Banane, accueil" (click)="close()">
+      <img class="logo-emblem" src="brand/emblem.svg" alt="" width="800" height="930" />
+      <img class="logo-name" src="brand/nom_pomme_banane.png" alt="" width="742" height="86" />
+    </a>
+
+    <nav id="menu" aria-label="Menu principal" [class.open]="menuOpen()">
+      @for (item of menu; track item.link) {
+        <a [routerLink]="item.link" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="close()">{{
+          item.label
+        }}</a>
+      }
+    </nav>
+
+    <form role="search" (submit)="openFirstResult($event)">
+      <label class="visually-hidden" for="search">Rechercher une recette ou un ingrédient</label>
+      <input
+        #search
+        id="search"
+        type="search"
+        placeholder="Rechercher"
+        autocomplete="off"
+        [value]="query()"
+        (input)="query.set(search.value)"
+      />
+      <button type="submit" aria-label="Ouvrir le premier résultat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="m15 15 6 6" /></svg>
+      </button>
+
+      @if (query().trim()) {
+        <div class="results">
+          <p class="visually-hidden" role="status">{{ results().length }} résultat(s) affiché(s)</p>
+          @for (post of results(); track post.slug) {
+            <a [routerLink]="postLink(post)" (click)="close()">
+              <img [src]="post.image.src" alt="" width="64" height="48" />
+              {{ post.title }}
+            </a>
+          } @empty {
+            <p class="empty">Aucun résultat. Essayez un autre ingrédient.</p>
+          }
+        </div>
+      }
+    </form>
+
+    <button
+      class="menu-button"
+      type="button"
+      aria-controls="menu"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path [attr.d]="menuOpen() ? 'M5 5l14 14M19 5 5 19' : 'M3 6h18M3 12h18M3 18h18'" />
+      </svg>
+    </button>
+  </div>
+</header>

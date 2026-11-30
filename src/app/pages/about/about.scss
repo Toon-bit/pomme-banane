@@ -1,0 +1,23 @@
+.prose {
+  margin-top: 1.5rem;
+}
+
+.favorites {
+  margin: 3rem 0 1rem;
+  font-size: 1.75rem;
+}
+
+.posts {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .prose {
+    font-size: 1.3125rem;
+  }
+
+  .posts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
