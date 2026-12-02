@@ -23,23 +23,28 @@ footer {
   padding-block: 2.5rem;
 }
 
+// Fond blanc : le mot « POMME » du logo a la même couleur que le pied de page.
 .brand {
   display: flex;
   align-items: center;
   gap: 1rem;
-
-  img {
-    width: auto;
-    height: 6rem;
-  }
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  background: #fff;
 
   p {
-    margin: 0;
+    margin: 0.4rem 0 0;
   }
 }
 
+.emblem {
+  flex: none;
+  width: auto;
+  height: 5rem;
+}
+
 .name {
-  font: 500 2rem/1.1 var(--title);
+  width: min(15rem, 52vw);
 }
 
 nav {
