@@ -3,6 +3,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import type { Post } from '../../content.model';
 import { ContentService, postLink } from '../../content.service';
+import { checkboxKey } from '../../cooking-state';
+import { CookingService } from '../../cooking.service';
 import { PostCard } from '../../post-card/post-card';
 import { NotFoundPage } from '../not-found/not-found';
 
@@ -24,6 +26,8 @@ export class PostPage {
   readonly type = input.required<Post['type']>();
 
   protected readonly postLink = postLink;
+  protected readonly cooking = inject(CookingService);
+  protected readonly key = checkboxKey;
 
   private readonly siblings = computed(() =>
     this.type() === 'recipe' ? this.content.recipes() : this.content.articles(),

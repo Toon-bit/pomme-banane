@@ -1,0 +1,41 @@
+@if (cooking.recipes().length) {
+  <button class="open" type="button" aria-haspopup="dialog" (click)="open()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
+    En cours ({{ cooking.recipes().length }})
+  </button>
+}
+
+<dialog #dialog aria-labelledby="in-progress-title" (click)="closeOnBackdrop($event)">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2 id="in-progress-title">Recettes en cours</h2>
+      <button class="close" type="button" aria-label="Fermer" (click)="close()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+      </button>
+    </div>
+
+    <ul>
+      @for (entry of cooking.recipes(); track entry.post.slug) {
+        <li>
+          <a [routerLink]="['/recettes', entry.post.slug]" fragment="fiche" (click)="close()">
+            <img [src]="entry.post.image.src" alt="" width="96" height="72" />
+            <span>
+              <strong>{{ entry.post.title }}</strong>
+              <small>{{ entry.progress.done }} étape{{ entry.progress.done > 1 ? 's' : '' }} sur {{ entry.progress.total }}</small>
+            </span>
+          </a>
+          <button
+            class="remove"
+            type="button"
+            [attr.aria-label]="'Retirer ' + entry.post.title + ' des recettes en cours'"
+            (click)="cooking.finish(entry.post.slug)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+          </button>
+        </li>
+      } @empty {
+        <li class="empty">Aucune recette en cours.</li>
+      }
+    </ul>
+  </div>
+</dialog>

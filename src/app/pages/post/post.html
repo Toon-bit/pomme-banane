@@ -25,12 +25,25 @@
 
     <div class="prose text" [innerHTML]="post.html" (click)="openInternalLink($event)"></div>
 
-    <section #recipeCard class="recipe" [hidden]="!post.recipe" aria-labelledby="recipe-title">
+    <section #recipeCard id="fiche" class="recipe"[hidden]="!post.recipe" aria-labelledby="recipe-title">
       @if (post.recipe; as recipe) {
         <div class="recipe-header">
           <h2 id="recipe-title">{{ post.title }}</h2>
-          <button class="button button-light print" type="button" (click)="print()">Imprimer la recette</button>
+          <div class="actions">
+            @if (cooking.isCooking(post.slug)) {
+              <button class="button" type="button" (click)="cooking.finish(post.slug)">Terminé</button>
+            } @else {
+              <button class="button" type="button" (click)="cooking.start(post.slug)">Je cuisine cette recette</button>
+            }
+            <button class="button button-light" type="button" (click)="print()">Imprimer</button>
+          </div>
         </div>
+        @if (cooking.isCooking(post.slug)) {
+          <p class="cooking" role="status">
+            Recette en cours : vos cases cochées restent enregistrées sur cet appareil. Appuyez sur « Terminé »
+            pour la retirer de vos recettes en cours.
+          </p>
+        }
         @if (recipe.summary) {
           <p>{{ recipe.summary }}</p>
         }
@@ -71,14 +84,22 @@
         <div class="steps">
           <section>
             <h3>Ingrédients</h3>
-            @for (group of recipe.ingredients; track group) {
+            @for (group of recipe.ingredients; track group; let g = $index) {
               @if (group.name) {
                 <h4>{{ group.name }}</h4>
               }
               <ul>
                 @for (item of group.items; track $index) {
                   <li>
-                    <label><input type="checkbox" /><span>{{ item }}</span></label>
+                    <label>
+                      <input
+                        #box
+                        type="checkbox"
+                        [checked]="cooking.isChecked(post.slug, key('ingredient', g, $index))"
+                        (change)="cooking.toggle(post.slug, key('ingredient', g, $index), box.checked)"
+                      />
+                      <span>{{ item }}</span>
+                    </label>
                   </li>
                 }
               </ul>
@@ -87,7 +108,7 @@
 
           <section>
             <h3>Instructions</h3>
-            @for (group of recipe.steps; track group) {
+            @for (group of recipe.steps; track group; let g = $index) {
               @if (group.name) {
                 <h4>{{ group.name }}</h4>
               }
@@ -95,7 +116,12 @@
                 @for (item of group.items; track $index) {
                   <li>
                     <label>
-                      <input type="checkbox" />
+                      <input
+                        #box
+                        type="checkbox"
+                        [checked]="cooking.isChecked(post.slug, key('step', g, $index))"
+                        (change)="cooking.toggle(post.slug, key('step', g, $index), box.checked)"
+                      />
                       <span class="prose" [innerHTML]="item" (click)="openInternalLink($event)"></span>
                     </label>
                   </li>
