@@ -1,6 +1,26 @@
-@if (cooking.recipes().length) {
+<!-- Alerte de fin de minuteur, sur toutes les pages. -->
+@if (timers.ringing().length) {
+  <div class="alert" role="alert">
+    @for (timer of timers.ringing(); track timer.id) {
+      <div class="alert-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
+        <p>
+          <strong>{{ timer.title }}</strong><br />
+          Minuteur de {{ timer.label }} terminé
+        </p>
+        <a [routerLink]="['/recettes', timer.slug]" fragment="fiche">Voir</a>
+        <button type="button" (click)="timers.stop(timer.id)">OK</button>
+      </div>
+    }
+  </div>
+}
+
+@if (cooking.recipes().length || timers.running().length) {
   <button class="open" type="button" aria-haspopup="dialog" (click)="open()">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
+    @if (next(); as timer) {
+      <span class="countdown">{{ countdown(timers.remaining(timer)) }}</span> ·
+    }
     En cours ({{ cooking.recipes().length }})
   </button>
 }
@@ -13,6 +33,32 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
       </button>
     </div>
+
+    @if (timers.running().length) {
+      <h3>Minuteurs</h3>
+      <ul class="timers">
+        @for (timer of timers.running(); track timer.id) {
+          <li>
+            <a [routerLink]="['/recettes', timer.slug]" fragment="fiche" (click)="close()">
+              <span class="countdown big">{{ countdown(timers.remaining(timer)) }}</span>
+              <span>
+                <strong>{{ timer.title }}</strong>
+                <small>Minuteur de {{ timer.label }}</small>
+              </span>
+            </a>
+            <button
+              class="remove"
+              type="button"
+              [attr.aria-label]="'Arrêter le minuteur de ' + timer.label + ', ' + timer.title"
+              (click)="timers.stop(timer.id)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+          </li>
+        }
+      </ul>
+      <h3>Recettes</h3>
+    }
 
     <ul>
       @for (entry of cooking.recipes(); track entry.post.slug) {
