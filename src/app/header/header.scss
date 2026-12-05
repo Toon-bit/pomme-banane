@@ -172,6 +172,10 @@ form button {
     justify-content: space-between;
   }
 
+  nav .mobile-only {
+    display: none;
+  }
+
   .logo-name {
     display: block;
     width: clamp(12rem, 18vw, 16rem);

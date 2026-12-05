@@ -1,0 +1,69 @@
+<section class="panel">
+  <h1>Qu'est-ce que je cuisine avec…&nbsp;?</h1>
+  <p class="intro">
+    Indiquez les ingrédients que vous avez sous la main : je vous montre les recettes qui les utilisent.
+  </p>
+
+  <form (submit)="$event.preventDefault(); add(ingredient)">
+    <label for="ingredient">Ingrédient</label>
+    <div class="field">
+      <input
+        #ingredient
+        id="ingredient"
+        type="text"
+        placeholder="Par exemple : carottes, tofu"
+        autocomplete="off"
+        enterkeyhint="done"
+      />
+      <button class="button" type="submit">Ajouter</button>
+    </div>
+  </form>
+
+  @if (terms().length) {
+    <ul class="chips" aria-label="Ingrédients choisis">
+      @for (term of terms(); track term) {
+        <li>
+          {{ term }}
+          <button type="button" [attr.aria-label]="'Retirer ' + term" (click)="remove(term)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="ideas">
+      <p>Des idées&nbsp;:</p>
+      @for (idea of ideas; track idea) {
+        <button type="button" (click)="terms.set([idea])">{{ idea }}</button>
+      }
+    </div>
+  }
+
+  @if (terms().length) {
+    <h2 role="status">
+      @if (complete().length) {
+        {{ complete().length }} recette{{ complete().length > 1 ? 's' : '' }} avec
+        {{ terms().length > 1 ? 'tous vos ingrédients' : 'cet ingrédient' }}
+      } @else {
+        Aucune recette avec {{ terms().length > 1 ? 'tous ces ingrédients' : 'cet ingrédient' }}
+      }
+    </h2>
+    <div class="posts">
+      @for (match of complete(); track match.post.slug) {
+        <app-post-card [post]="match.post" />
+      }
+    </div>
+
+    @if (partial().length) {
+      <h2>Avec une partie de vos ingrédients</h2>
+      <div class="posts">
+        @for (match of partial(); track match.post.slug) {
+          <div class="partial">
+            <app-post-card [post]="match.post" />
+            <p>Il manque&nbsp;: {{ match.missing.join(', ') }}</p>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>
