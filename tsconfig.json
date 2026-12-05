@@ -8,6 +8,8 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "importHelpers": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
     "types": []
   },
   "angularCompilerOptions": {

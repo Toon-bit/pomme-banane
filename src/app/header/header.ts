@@ -25,6 +25,8 @@ export class Header {
     { label: 'Desserts', link: '/recettes/categorie/desserts' },
     { label: 'Sans gluten', link: '/recettes/categorie/sans-gluten' },
     { label: 'Nutrition', link: '/articles' },
+    // Seulement dans le menu mobile : la barre du menu sur ordinateur n'a pas la place.
+    { label: "Qu'est-ce que je cuisine avec… ?", link: '/cuisiner-avec', mobileOnly: true },
   ];
 
   protected openFirstResult(event: Event): void {
