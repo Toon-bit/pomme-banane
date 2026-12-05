@@ -40,8 +40,12 @@
         </div>
         @if (cooking.isCooking(post.slug)) {
           <p class="cooking" role="status">
-            Recette en cours : vos cases cochées restent enregistrées sur cet appareil. Appuyez sur « Terminé »
-            pour la retirer de vos recettes en cours.
+            Recette en cours :
+            @if (canKeepScreenAwake) {
+              l'écran reste allumé sur cette page, et
+            }
+            vos cases cochées restent enregistrées sur cet appareil. Appuyez sur « Terminé » pour la retirer de
+            vos recettes en cours.
           </p>
         }
         @if (recipe.summary) {
