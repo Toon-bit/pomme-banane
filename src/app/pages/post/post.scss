@@ -78,6 +78,64 @@
   gap: 0.75rem;
 }
 
+// Bouton de minuteur, sous le texte de l'étape.
+.timer {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0 0 0.5rem 2.25rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--raspberry);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--raspberry);
+  font: 700 1.1875rem/1.2 var(--text);
+  cursor: pointer;
+
+  svg {
+    width: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+
+  &:hover {
+    background: #f5f3f4;
+  }
+}
+
+.timer.running,
+.timer.ringing {
+  background: var(--raspberry);
+  color: #fff;
+
+  &:hover {
+    background: #f5f3f4;
+    color: var(--raspberry);
+  }
+}
+
+.timer.ringing {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+.countdown {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer.ringing {
+    animation: none;
+  }
+}
+
 .cooking {
   padding: 0.75rem 1rem;
   border-radius: 1rem;
@@ -222,6 +280,7 @@ input {
 
   .panel:has(.recipe:not([hidden])) > :not(.recipe),
   .panel > footer,
+  .timer,
   .actions,
   .cooking {
     display: none;

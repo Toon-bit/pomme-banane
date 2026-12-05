@@ -5,8 +5,10 @@ import type { Post } from '../../content.model';
 import { ContentService, postLink } from '../../content.service';
 import { checkboxKey } from '../../cooking-state';
 import { CookingService } from '../../cooking.service';
+import { findDurations, type Duration } from '../../durations';
 import { canKeepScreenAwake, keepScreenAwake } from '../../keep-screen-awake';
 import { PostCard } from '../../post-card/post-card';
+import { formatCountdown, TimerService } from '../../timer.service';
 import { NotFoundPage } from '../not-found/not-found';
 
 /** Affiche une recette ou un article. */
@@ -30,6 +32,9 @@ export class PostPage {
   protected readonly cooking = inject(CookingService);
   protected readonly key = checkboxKey;
   protected readonly canKeepScreenAwake = canKeepScreenAwake;
+  protected readonly timers = inject(TimerService);
+  protected readonly durations = findDurations;
+  protected readonly countdown = formatCountdown;
 
   private readonly siblings = computed(() =>
     this.type() === 'recipe' ? this.content.recipes() : this.content.articles(),
@@ -78,6 +83,17 @@ export class PostPage {
     const rest = minutes % 60;
     if (!hours) return `${rest} min`;
     return rest ? `${hours} h ${rest} min` : `${hours} h`;
+  }
+
+  protected timerId(slug: string, group: number, step: number, seconds: number): string {
+    return `${slug}|${checkboxKey('step', group, step)}|${seconds}`;
+  }
+
+  /** Lancer un minuteur lance aussi la recette. */
+  protected startTimer(post: Post, group: number, step: number, duration: Duration): void {
+    this.cooking.start(post.slug);
+    const id = this.timerId(post.slug, group, step, duration.seconds);
+    this.timers.start({ id, slug: post.slug, title: post.title, label: duration.label }, duration.seconds);
   }
 
   protected print(): void {

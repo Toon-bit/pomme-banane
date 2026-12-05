@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ContentService } from './content.service';
 import { parseState, stepProgress, type CookingState } from './cooking-state';
+import { TimerService } from './timer.service';
 
 const STORAGE_KEY = 'pomme-banane-en-cours';
 
@@ -11,6 +12,7 @@ const STORAGE_KEY = 'pomme-banane-en-cours';
 @Injectable({ providedIn: 'root' })
 export class CookingService {
   private readonly content = inject(ContentService);
+  private readonly timers = inject(TimerService);
   private readonly state = signal<CookingState>(this.read());
 
   /** Recettes en cours, de la plus récente à la plus ancienne. */
@@ -42,7 +44,9 @@ export class CookingService {
     this.save({ ...this.state(), [slug]: { ...current, checked: checked ? [...keys, key] : keys } });
   }
 
+  /** Terminer une recette arrête aussi ses minuteurs. */
   finish(slug: string): void {
+    this.timers.stopRecipe(slug);
     const { [slug]: _, ...rest } = this.state();
     this.save(rest);
   }

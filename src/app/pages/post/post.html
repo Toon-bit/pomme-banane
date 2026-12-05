@@ -117,17 +117,40 @@
                 <h4>{{ group.name }}</h4>
               }
               <ol>
-                @for (item of group.items; track $index) {
+                @for (item of group.items; track $index; let s = $index) {
                   <li>
                     <label>
                       <input
                         #box
                         type="checkbox"
-                        [checked]="cooking.isChecked(post.slug, key('step', g, $index))"
-                        (change)="cooking.toggle(post.slug, key('step', g, $index), box.checked)"
+                        [checked]="cooking.isChecked(post.slug, key('step', g, s))"
+                        (change)="cooking.toggle(post.slug, key('step', g, s), box.checked)"
                       />
                       <span class="prose" [innerHTML]="item" (click)="openInternalLink($event)"></span>
                     </label>
+                    @for (duration of durations(item); track duration.seconds) {
+                      @let timer = timers.find(timerId(post.slug, g, s, duration.seconds));
+                      @if (!timer) {
+                        <button class="timer" type="button" (click)="startTimer(post, g, s, duration)">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
+                          Minuteur {{ duration.label }}
+                        </button>
+                      } @else if (timers.remaining(timer)) {
+                        <button
+                          class="timer running"
+                          type="button"
+                          [attr.aria-label]="'Arrêter le minuteur de ' + duration.label"
+                          (click)="timers.stop(timer.id)"
+                        >
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
+                          <span class="countdown">{{ countdown(timers.remaining(timer)) }}</span> · Arrêter
+                        </button>
+                      } @else {
+                        <button class="timer ringing" type="button" (click)="timers.stop(timer.id)">
+                          Minuteur terminé · OK
+                        </button>
+                      }
+                    }
                   </li>
                 }
               </ol>
