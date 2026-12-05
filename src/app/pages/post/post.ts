@@ -5,6 +5,7 @@ import type { Post } from '../../content.model';
 import { ContentService, postLink } from '../../content.service';
 import { checkboxKey } from '../../cooking-state';
 import { CookingService } from '../../cooking.service';
+import { canKeepScreenAwake, keepScreenAwake } from '../../keep-screen-awake';
 import { PostCard } from '../../post-card/post-card';
 import { NotFoundPage } from '../not-found/not-found';
 
@@ -28,6 +29,7 @@ export class PostPage {
   protected readonly postLink = postLink;
   protected readonly cooking = inject(CookingService);
   protected readonly key = checkboxKey;
+  protected readonly canKeepScreenAwake = canKeepScreenAwake;
 
   private readonly siblings = computed(() =>
     this.type() === 'recipe' ? this.content.recipes() : this.content.articles(),
@@ -57,6 +59,9 @@ export class PostPage {
   );
 
   constructor() {
+    // Pendant une recette en cours, l'écran ne se met pas en veille.
+    keepScreenAwake(() => !!this.post()?.recipe && this.cooking.isCooking(this.slug()));
+
     effect(() => {
       const post = this.post();
       this.title.setTitle(`${post?.title ?? 'Page introuvable'} - Pomme Banane`);
